@@ -56,6 +56,26 @@ async function endpointReady(endpoint) {
   return (await inspectDebugEndpoint(endpoint)).ready;
 }
 
+async function ensureBrowser(config) {
+  if (await endpointReady(config.endpoint)) return;
+  if (process.env.ORIEL_AUTO_START_BROWSER === "0") {
+    throw new Error("Oriel browser auto-start is disabled");
+  }
+  const appName = process.env.ORIEL_APP_NAME || "Oriel";
+  const child = spawn("/usr/bin/open", ["-a", appName], {
+    detached: true,
+    stdio: "ignore",
+  });
+  child.unref();
+  for (let attempt = 0; attempt < 100; attempt++) {
+    if (await endpointReady(config.endpoint)) return;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+  throw new Error(
+    `Oriel did not start ${config.browserName} within 20 seconds`,
+  );
+}
+
 async function connectExistingDaemon(connectTimeoutMs = 400) {
   const client = await connectDaemonRpc({
     socketPath: DAEMON_SOCKET_PATH,
@@ -94,6 +114,8 @@ async function ensureDaemon() {
   try {
     return await connectExistingDaemon();
   } catch {}
+  const config = loadRuntimeConfig();
+  await ensureBrowser(config);
   launchDaemon();
   let lastError;
   for (let attempt = 0; attempt < 60; attempt++) {

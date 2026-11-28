@@ -27,14 +27,20 @@ Run the built-in health check:
 ~/.local/bin/oriel --doctor
 ```
 
-If it says the browser is not running, open **Oriel** and press
-**Start browser**. Never ask the user to paste cookies or tokens.
+If it says the browser is not running, start the first browser task normally.
+Oriel opens itself and the selected browser automatically. The **Start browser**
+button remains only as a recovery fallback. Never ask the user to paste cookies
+or tokens.
 
 The daemon starts automatically on the first browser task. Diagnose it with:
 
 ```bash
 ~/.local/bin/oriel --daemon-status
 ```
+
+New task spaces default to **Automatic** execution. Users can switch any space
+to Read-only, Draft, or Requires approval in the Oriel control center. Agent
+safety policies and explicit handoff still apply in Automatic mode.
 
 ## Run browser tasks
 

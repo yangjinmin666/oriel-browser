@@ -1,21 +1,26 @@
+import AppKit
 import Foundation
 
 extension AppModel {
     func startBrowser(
         profileId: String = "account-1"
     ) {
+        guard !busy else {
+            return
+        }
+        guard let profileState = profileState(profileId),
+              let browser = selectedBrowser(for: profileId) else {
+            lastError = L10n.text("error.browser.not_detected")
+            return
+        }
+        guard FileManager.default.fileExists(atPath: browser.appPath),
+              FileManager.default.isExecutableFile(atPath: browser.executablePath) else {
+            lastError = L10n.format("error.browser.executable_missing", browser.name)
+            return
+        }
+        busy = true
+        lastError = nil
         Task {
-            guard let profileState = profileState(profileId),
-                  let browser = selectedBrowser(for: profileId) else {
-                lastError = L10n.text("error.browser.not_detected")
-                return
-            }
-            guard FileManager.default.isExecutableFile(atPath: browser.executablePath) else {
-                lastError = L10n.format("error.browser.executable_missing", browser.name)
-                return
-            }
-            busy = true
-            lastError = nil
             if await endpointReady(profileId: profileId) {
                 updateProfile(profileId) {
                     $0.connected = true
@@ -34,9 +39,9 @@ extension AppModel {
                     at: profile,
                     withIntermediateDirectories: true
                 )
-                let process = Process()
-                process.executableURL = URL(fileURLWithPath: browser.executablePath)
-                process.arguments = [
+                let configuration = NSWorkspace.OpenConfiguration()
+                configuration.activates = true
+                configuration.arguments = [
                     "--remote-debugging-port=\(profileState.port)",
                     "--remote-debugging-address=127.0.0.1",
                     "--user-data-dir=\(profile.path)",
@@ -44,7 +49,10 @@ extension AppModel {
                     "--no-default-browser-check",
                     "about:blank"
                 ]
-                try process.run()
+                _ = try await NSWorkspace.shared.openApplication(
+                    at: URL(fileURLWithPath: browser.appPath),
+                    configuration: configuration
+                )
                 for _ in 0..<40 {
                     if await endpointReady(profileId: profileId) {
                         updateProfile(profileId) {
@@ -63,6 +71,13 @@ extension AppModel {
                 lastError = error.localizedDescription
             }
         }
+    }
+
+    func startPrimaryBrowserIfNeeded() {
+        guard !busy else {
+            return
+        }
+        startBrowser(profileId: Self.primaryProfileId)
     }
 
     func stopBrowser(

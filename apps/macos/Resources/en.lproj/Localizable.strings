@@ -7,7 +7,7 @@
 "control_center.browser.connected" = "Connected";
 "control_center.browser.connected_detail" = "The local browser connection is running";
 "control_center.browser.disconnected" = "Not connected";
-"control_center.browser.disconnected_detail" = "Select a browser, then start the connection";
+"control_center.browser.disconnected_detail" = "The selected browser starts automatically when Oriel or the first task runs";
 "control_center.browser.section" = "Browser";
 "control_center.browser.profile_endpoint" = "Isolated channel · port %d";
 "control_center.browser.start" = "Start";
@@ -54,7 +54,7 @@
 "message.browser.none_detected" = "No supported Chromium browser was detected.";
 "message.browser.profile_partially_connected" = "One account browser is connected; the other is waiting to start.";
 "message.browser.profiles_connected" = "Both account browsers are connected and ready for separate tasks.";
-"message.browser.ready" = "The environment is ready. Start the browser to continue.";
+"message.browser.ready" = "The environment is ready. The browser starts automatically with Oriel or the first task.";
 "message.browser.stopped" = "Browser stopped. Your login state remains stored locally.";
 "message.codex.installed" = "Oriel is installed for Codex and Claude Code. The background service starts with the first task. Reopen both agents to use it.";
 "message.diagnostics.passed" = "The preflight check passed. The persistent background service starts with the first task.";
@@ -91,9 +91,11 @@
 "task_spaces.policy.read_only" = "Read-only";
 "task_spaces.policy.draft" = "Draft";
 "task_spaces.policy.requires_approval" = "Requires approval";
+"task_spaces.policy.automatic" = "Automatic";
 "task_spaces.policy.read_only_detail" = "The agent can inspect the task, but browser-changing actions are blocked.";
 "task_spaces.policy.draft_detail" = "The agent can prepare a draft, but browser-changing actions are blocked for your review.";
 "task_spaces.policy.requires_approval_detail" = "Each browser-changing action stays blocked until you approve the next one.";
+"task_spaces.policy.automatic_detail" = "Routine browser changes run automatically. Handoffs, platform checks, and consequential actions still follow agent safety rules.";
 "task_spaces.status.running" = "Running";
 "task_spaces.status.handed_off" = "Your control";
 "task_spaces.status.blocked" = "Blocked safely";

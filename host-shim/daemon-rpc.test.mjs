@@ -296,6 +296,11 @@ test("task approval is available only through the control-plane RPC", async () =
   try {
     const client = await connectDaemonRpc({ socketPath });
     const task = await client.createTaskSpace("approval-boundary");
+    await client.daemonRequest(
+      "control.task.set-policy",
+      task.id,
+      "requires-approval",
+    );
 
     assert.equal(client.approveTaskAction, undefined);
     await assert.rejects(
@@ -327,13 +332,18 @@ test("opening a web page is a read, but other schemes still need approval", asyn
     const client = await connectDaemonRpc({ socketPath });
     await client.createTaskSpace("unattended-read");
 
-    // A fresh task defaults to requires-approval and holds no approval, yet an
-    // agent must still be able to reach a page and observe it.
+    // A fresh task defaults to automatic and can reach ordinary web pages.
     await client.daemonRequest("createTab", "https://example.com/");
     await client.daemonRequest("createTab", "about:blank");
     assert.deepEqual(
       openedTabs.map((tab) => tab.url),
       ["https://example.com/", "about:blank"],
+    );
+
+    await client.daemonRequest(
+      "control.task.set-policy",
+      1,
+      "requires-approval",
     );
 
     for (const url of [

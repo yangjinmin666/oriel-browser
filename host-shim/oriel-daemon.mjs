@@ -111,7 +111,7 @@ async function shutdown(reason, exitCode = 0) {
 try {
   const browserReady = await endpointReady(config.endpoint);
   const mayLaunchBrowser =
-    process.env.ORIEL_ALLOW_BROWSER_LAUNCH === "1" ||
+    process.env.ORIEL_ALLOW_BROWSER_LAUNCH !== "0" ||
     process.env.ORIEL_BROWSER_HEADLESS === "1";
   if (!browserReady && !mayLaunchBrowser) {
     throw new Error(
@@ -124,9 +124,8 @@ try {
       ? { connectTo: config.endpoint }
       : {
           chromePath: config.browserPath,
-          // The desktop app always launches a visible browser. The opt-in
-          // override exists solely for the packaged-runtime smoke test, so it
-          // can verify this daemon path without stealing focus.
+          // First-task auto-start launches a visible browser unless a packaged
+          // smoke test explicitly requests headless mode.
           headless: process.env.ORIEL_BROWSER_HEADLESS === "1",
           keepBrowserAlive: true,
           port: config.port,

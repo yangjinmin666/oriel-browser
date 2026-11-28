@@ -182,6 +182,9 @@ struct TaskSpacesView: View {
                     .font(.headline)
                 HStack(spacing: 10) {
                     Menu {
+                        Button(L10n.text("task_spaces.policy.automatic")) {
+                            model.setTaskPolicy("automatic", for: space)
+                        }
                         Button(L10n.text("task_spaces.policy.read_only")) {
                             model.setTaskPolicy("read-only", for: space)
                         }
@@ -357,6 +360,8 @@ struct TaskSpacesView: View {
 
     private func policyTitle(_ policy: String) -> String {
         switch policy {
+        case "automatic":
+            return L10n.text("task_spaces.policy.automatic")
         case "read-only":
             return L10n.text("task_spaces.policy.read_only")
         case "draft":
@@ -368,6 +373,8 @@ struct TaskSpacesView: View {
 
     private func policyDetail(_ policy: String) -> String {
         switch policy {
+        case "automatic":
+            return L10n.text("task_spaces.policy.automatic_detail")
         case "read-only":
             return L10n.text("task_spaces.policy.read_only_detail")
         case "draft":

@@ -7,7 +7,7 @@
 "control_center.browser.connected" = "已连接";
 "control_center.browser.connected_detail" = "本机浏览器连接正在运行";
 "control_center.browser.disconnected" = "未连接";
-"control_center.browser.disconnected_detail" = "选择浏览器后启动连接";
+"control_center.browser.disconnected_detail" = "Oriel 打开或首个任务到来时会自动启动所选浏览器";
 "control_center.browser.section" = "浏览器";
 "control_center.browser.profile_endpoint" = "独立通道 · 端口 %d";
 "control_center.browser.start" = "启动";
@@ -54,7 +54,7 @@
 "message.browser.none_detected" = "没有检测到受支持的 Chromium 浏览器。";
 "message.browser.profile_partially_connected" = "已有一个账号浏览器连接；另一个账号仍待启动。";
 "message.browser.profiles_connected" = "两个账号浏览器均已连接，可以分别执行任务。";
-"message.browser.ready" = "环境已就绪，启动浏览器即可使用。";
+"message.browser.ready" = "环境已就绪，Oriel 打开或首个任务到来时会自动启动浏览器。";
 "message.browser.stopped" = "浏览器已停止。登录状态仍保存在本机。";
 "message.codex.installed" = "Oriel 已为 Codex 和 Claude Code 安装，后台会在首次任务时自动启动。重新打开两个智能体后即可使用。";
 "message.diagnostics.passed" = "使用前检查通过，持久后台会在首次任务时自动启动。";
@@ -91,9 +91,11 @@
 "task_spaces.policy.read_only" = "只读";
 "task_spaces.policy.draft" = "草稿";
 "task_spaces.policy.requires_approval" = "需批准执行";
+"task_spaces.policy.automatic" = "自动执行";
 "task_spaces.policy.read_only_detail" = "智能体可以查看任务，但所有会改变浏览器的动作都会被拦截。";
 "task_spaces.policy.draft_detail" = "智能体可以准备草稿，但所有会改变浏览器的动作都会等待你审核。";
 "task_spaces.policy.requires_approval_detail" = "每一次会改变浏览器的动作，都必须先由你批准下一次执行。";
+"task_spaces.policy.automatic_detail" = "常规浏览器变更自动执行；控制权交接、平台验证和高风险动作仍遵循智能体安全规则。";
 "task_spaces.status.running" = "运行中";
 "task_spaces.status.handed_off" = "由你控制";
 "task_spaces.status.blocked" = "已安全拦截";

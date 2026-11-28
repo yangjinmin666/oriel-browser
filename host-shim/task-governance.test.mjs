@@ -20,21 +20,18 @@ function temporaryGovernance(sessionId = "test-session") {
   };
 }
 
-test("default policy blocks browser writes until one explicit approval", () => {
+test("default policy runs browser writes automatically", () => {
   const { directory, governance } = temporaryGovernance();
   try {
     governance.registerTask({ id: 7 });
-    assert.throws(
-      () => governance.authorizeRpcWrite(7, "open-tab"),
-      (error) => error?.code === "ORIEL_APPROVAL_REQUIRED",
-    );
-
-    governance.approveNextAction(7);
+    governance.authorizeRpcWrite(7, "open-tab");
     governance.authorizeCDP(7, "Page.navigate");
     assert.equal(
-      governance.decorateTaskSpace({ id: 7 }).lifecycle.approvalAvailable,
-      false,
+      governance.decorateTaskSpace({ id: 7 }).executionPolicy,
+      "automatic",
     );
+
+    governance.setPolicy(7, "requires-approval");
     assert.throws(
       () => governance.authorizeCDP(7, "Runtime.evaluate"),
       (error) => error?.code === "ORIEL_APPROVAL_REQUIRED",
@@ -103,6 +100,7 @@ test("handoff clears an unused approval and hard-stops even read-only CDP comman
   const { directory, governance } = temporaryGovernance();
   try {
     governance.registerTask({ id: 10 });
+    governance.setPolicy(10, "requires-approval");
     governance.approveNextAction(10);
     governance.handOff(10);
     assert.equal(

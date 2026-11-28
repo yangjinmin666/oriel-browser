@@ -230,6 +230,14 @@ struct ControlCenterView: View {
                 selectedPage = 1
             }
             model.refresh()
+            model.startPrimaryBrowserIfNeeded()
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(
+                for: NSApplication.didBecomeActiveNotification
+            )
+        ) { _ in
+            model.startPrimaryBrowserIfNeeded()
         }
     }
 

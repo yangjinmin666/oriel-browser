@@ -316,7 +316,7 @@ final class AppModel: ObservableObject {
     }
 
     func setTaskPolicy(_ policy: String, for space: TaskSpaceSummary) {
-        guard ["read-only", "draft", "requires-approval"].contains(policy) else {
+        guard ["automatic", "read-only", "draft", "requires-approval"].contains(policy) else {
             return
         }
         runTaskControlAction(

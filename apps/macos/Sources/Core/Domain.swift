@@ -187,7 +187,7 @@ struct TaskSpaceSummary: Decodable, Identifiable, Hashable, Sendable {
     }
 
     var executionPolicyValue: String {
-        executionPolicy ?? "requires-approval"
+        executionPolicy ?? "automatic"
     }
 
     var lifecycleStatus: String {

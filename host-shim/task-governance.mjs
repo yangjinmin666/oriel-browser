@@ -10,6 +10,7 @@ import {
 import { dirname } from "node:path";
 
 export const EXECUTION_POLICIES = Object.freeze([
+  "automatic",
   "read-only",
   "draft",
   "requires-approval",
@@ -175,7 +176,7 @@ export function createTaskGovernance({ statePath, profileId, sessionId = randomU
       record = {
         runtimeId,
         sessionId,
-        policy: "requires-approval",
+        policy: "automatic",
         approvalAvailable: false,
         status: "running",
         stage: "created",
@@ -256,6 +257,18 @@ export function createTaskGovernance({ statePath, profileId, sessionId = randomU
         "ORIEL_DRAFT_ONLY",
         "This task is in draft mode; browser changes are blocked",
       );
+    }
+    if (record.policy === "automatic") {
+      record.status = "running";
+      record.stage = "automatic";
+      record.lastFailure = null;
+      event(runtimeId, "action.allowed", {
+        actor: "agent",
+        action: descriptor.action,
+        approval: "automatic",
+      });
+      persist();
+      return;
     }
     if (!record.approvalAvailable) {
       blocked(
